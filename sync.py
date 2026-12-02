@@ -127,24 +127,18 @@ st.divider()
 
 def load_data():
 
-    query = """
-        SELECT
-            kode_cabai,
-            tahun,
-            kabupaten,
-            produksi_kw,
-            harga_produsen_per_kg,
-            harga_konsumen_per_kg,
-            CASE
-                WHEN kode_cabai LIKE 'CMK%%'
-                    THEN 'Cabai Merah Keriting'
-                WHEN kode_cabai LIKE 'CR%%'
-                    THEN 'Cabai Rawit'
-                ELSE 'Tidak Diketahui'
-            END AS komoditas
-        FROM cabai
-        ORDER BY tahun, kabupaten
-    """
+query = """
+    SELECT
+        kode_cabai,
+        tahun,
+        kabupaten,
+        komoditas,
+        produksi_kw,
+        harga_produsen_per_kg,
+        harga_konsumen_per_kg
+    FROM public.cabai_pusat
+    ORDER BY tahun, kabupaten
+"""
 
     return read_data(query)
 
