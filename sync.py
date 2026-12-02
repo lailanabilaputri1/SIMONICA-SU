@@ -37,7 +37,7 @@ st.markdown("""
 def get_database_url():
 
     try:
-        return st.secrets["datawarehouse"]["url"]
+        return st.secrets["datacabaisumut"]["url"]
 
     except KeyError:
         st.error(
