@@ -1,3 +1,4 @@
+
 name: SIMONICA-SU Automatic Synchronization
 
 on:
@@ -19,6 +20,7 @@ jobs:
     timeout-minutes: 10
 
     env:
+      DBS_CABAI_SUMUT: ${{ secrets.DBS_CABAI_SUMUT }}
       DBS_CMK: ${{ secrets.DBS_CMK }}
       DBS_CR: ${{ secrets.DBS_CR }}
 
@@ -35,4 +37,4 @@ jobs:
         run: pip install -r requirements.txt
 
       - name: Synchronize databases
-        run: python sync.py
+        run: python etl_sync.py
