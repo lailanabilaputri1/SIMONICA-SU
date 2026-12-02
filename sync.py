@@ -2,6 +2,7 @@ import streamlit as st
 import pandas as pd
 import psycopg2
 import plotly.express as px
+import plotly.graph_objects as go
 
 # =========================================================
 # SIMONICA-SU | Antarmuka Modern Professional
@@ -20,163 +21,242 @@ st.set_page_config(
 # ------------------------- THEME -------------------------
 st.markdown("""
 <style>
-@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;500;600;700;800&family=Nunito:wght@600;700;800;900&display=swap');
 
 :root {
-    --green-950: #102d25;
-    --green-900: #163d32;
-    --green-800: #1d5142;
-    --green-700: #26745a;
-    --green-100: #e8f3ed;
-    --red-600: #c94b4b;
-    --ink: #172b25;
-    --muted: #718078;
-    --canvas: #f4f7f5;
-    --line: #e4ebe6;
+    --canvas: #F7ECE7;
+    --paper: #FFFCFA;
+    --paper-warm: #FFF7F2;
+    --maroon: #743B3D;
+    --maroon-deep: #603033;
+    --maroon-soft: #92585A;
+    --chili: #C94E45;
+    --chili-soft: #F2D8D1;
+    --leaf: #64835E;
+    --leaf-soft: #E5EDE1;
+    --gold: #D7A34B;
+    --ink: #282321;
+    --muted: #77716E;
+    --line: #EADBD4;
 }
 
 html, body, [class*="css"] {
-    font-family: 'DM Sans', sans-serif;
+    font-family: 'Nunito Sans', sans-serif;
+    color: var(--ink);
 }
 .stApp {
     background: var(--canvas);
 }
 [data-testid="stHeader"] {
-    background: rgba(244,247,245,0.92);
+    background: rgba(247,236,231,.94);
 }
 .block-container {
-    padding-top: 1.6rem;
+    padding-top: 1.55rem;
     padding-bottom: 2.5rem;
     max-width: 1500px;
 }
 section[data-testid="stSidebar"] {
-    background: linear-gradient(180deg, #102d25 0%, #163d32 100%);
-    border-right: 1px solid #234b3e;
+    background: linear-gradient(180deg, #784143 0%, #693638 100%);
+    border-right: 1px solid #875052;
 }
 section[data-testid="stSidebar"] * {
-    color: #edf5f0 !important;
+    color: #FFF8F4;
 }
-section[data-testid="stSidebar"] [data-baseweb="select"] > div,
-section[data-testid="stSidebar"] [data-baseweb="tag"] {
-    background: #245443 !important;
-    border-color: #3c6b59 !important;
-}
-section[data-testid="stSidebar"] [data-testid="stMultiSelect"] svg {
-    fill: #edf5f0 !important;
+section[data-testid="stSidebar"] [data-testid="stMarkdownContainer"] p,
+section[data-testid="stSidebar"] [data-testid="stCaptionContainer"] {
+    color: #EBD9D4 !important;
 }
 section[data-testid="stSidebar"] hr {
-    border-color: #426657;
+    border-color: rgba(255,245,239,.24);
 }
-section[data-testid="stSidebar"] .stRadio label {
-    padding: 0.35rem 0;
+section[data-testid="stSidebar"] [data-baseweb="select"] > div {
+    background: #FFF9F6 !important;
+    border: 1px solid #E7CFC7 !important;
+    border-radius: 11px !important;
 }
-section[data-testid="stSidebar"] [data-testid="stMarkdownContainer"] p {
-    color: #d6e6dd;
+section[data-testid="stSidebar"] [data-baseweb="select"] * {
+    color: #302827 !important;
+}
+section[data-testid="stSidebar"] [data-testid="stMultiSelect"] [data-baseweb="tag"] {
+    background: #F0D8D1 !important;
+    border: 1px solid #E6C5BB !important;
+    border-radius: 8px !important;
+}
+section[data-testid="stSidebar"] [data-testid="stMultiSelect"] [data-baseweb="tag"] * {
+    color: #65383A !important;
+}
+section[data-testid="stSidebar"] [data-testid="stRadio"] label {
+    padding: .30rem .15rem;
+}
+section[data-testid="stSidebar"] [data-testid="stRadio"] label p {
+    font-weight: 600;
+}
+section[data-testid="stSidebar"] .stButton button {
+    background: rgba(255,248,244,.12);
+    color: #FFF8F4;
+    border: 1px solid rgba(255,248,244,.35);
+}
+section[data-testid="stSidebar"] .stButton button:hover {
+    background: rgba(255,248,244,.22);
+    border-color: #FFF8F4;
 }
 .brand-mark {
     display: flex;
     align-items: center;
     gap: 12px;
-    margin-bottom: 1.3rem;
+    margin: .35rem 0 1.15rem 0;
 }
 .brand-icon {
-    width: 46px;
-    height: 46px;
+    width: 48px;
+    height: 48px;
     display: flex;
     align-items: center;
     justify-content: center;
-    border-radius: 14px;
-    background: #e8f3ed;
+    border-radius: 15px;
+    background: #F8E9E2;
+    color: var(--maroon);
     font-size: 25px;
+    box-shadow: 0 5px 14px rgba(47,18,19,.13);
 }
 .brand-name {
-    font-size: 1.15rem;
-    font-weight: 800;
-    letter-spacing: .04em;
-    color: #ffffff;
+    font-family: 'Nunito', sans-serif;
+    font-size: 1.16rem;
+    font-weight: 900;
+    letter-spacing: .035em;
+    color: #FFFFFF;
 }
 .brand-sub {
-    color: #b9d2c5;
-    font-size: .72rem;
+    color: #EBD9D4;
+    font-size: .70rem;
+    line-height: 1.35;
     margin-top: 2px;
 }
+.sidebar-kicker {
+    color: #F6D8CE;
+    font-size: .70rem;
+    font-weight: 800;
+    letter-spacing: .11em;
+    text-transform: uppercase;
+    margin: .3rem 0 .45rem 0;
+}
 .hero {
-    background: linear-gradient(115deg, #163d32 0%, #26745a 72%, #3b8b68 100%);
-    padding: 1.65rem 1.8rem;
-    border-radius: 20px;
-    color: white;
+    position: relative;
+    overflow: hidden;
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 21px;
+    padding: 1.55rem 1.8rem 1.5rem 1.8rem;
     margin-bottom: 1.25rem;
-    box-shadow: 0 10px 28px rgba(16,45,37,.12);
+    box-shadow: 0 7px 22px rgba(91,52,43,.045);
+}
+.hero:after {
+    content: "🌶";
+    position: absolute;
+    right: 28px;
+    top: 13px;
+    font-size: 3.3rem;
+    opacity: .10;
+    transform: rotate(-22deg);
+    pointer-events: none;
 }
 .hero-kicker {
-    color: #cce5d7;
+    color: var(--maroon-soft);
     text-transform: uppercase;
     letter-spacing: .12em;
-    font-size: .72rem;
-    font-weight: 700;
+    font-size: .69rem;
+    font-weight: 800;
 }
 .hero h1 {
-    color: white;
-    font-size: 2rem;
-    line-height: 1.2;
-    margin: .45rem 0 .5rem 0;
+    color: var(--maroon);
+    font-family: 'Nunito', sans-serif;
+    font-size: 2.35rem;
+    line-height: 1.12;
+    margin: .35rem 0 .12rem 0;
+    font-weight: 900;
+    letter-spacing: -.035em;
+}
+.hero h3 {
+    color: var(--ink);
+    font-family: 'Nunito Sans', sans-serif;
+    font-size: 1.02rem;
+    line-height: 1.4;
+    margin: 0 0 .55rem 0;
     font-weight: 800;
 }
 .hero p {
-    color: #e1eee7;
+    color: var(--muted);
     margin: 0;
-    font-size: .94rem;
+    max-width: 900px;
+    font-size: .91rem;
+    line-height: 1.6;
 }
 .section-title {
     color: var(--ink);
-    font-size: 1.18rem;
-    font-weight: 800;
-    margin: .4rem 0 .2rem 0;
+    font-family: 'Nunito', sans-serif;
+    font-size: 1.16rem;
+    font-weight: 900;
+    margin: .35rem 0 .15rem 0;
 }
 .section-caption {
     color: var(--muted);
-    font-size: .83rem;
-    margin-bottom: .9rem;
+    font-size: .82rem;
+    margin-bottom: .8rem;
 }
 div[data-testid="stMetric"] {
-    background: #ffffff;
+    background: var(--paper);
     border: 1px solid var(--line);
     border-radius: 16px;
-    padding: 17px 18px;
-    box-shadow: 0 4px 14px rgba(24,55,43,.035);
+    padding: 15px 17px;
+    box-shadow: 0 5px 16px rgba(91,52,43,.04);
 }
 div[data-testid="stMetricLabel"] {
-    color: #64766c;
-    font-weight: 600;
+    color: var(--muted);
+    font-weight: 700;
 }
 div[data-testid="stMetricValue"] {
-    color: var(--green-900);
-    font-weight: 800;
+    color: var(--maroon);
+    font-family: 'Nunito', sans-serif;
+    font-weight: 900;
 }
 div[data-testid="stMetricDelta"] {
     font-size: .75rem;
 }
 div[data-testid="stPlotlyChart"] {
-    background: #ffffff;
+    background: var(--paper);
     border: 1px solid var(--line);
-    border-radius: 16px;
-    padding: 8px;
+    border-radius: 17px;
+    padding: 7px 7px 2px 7px;
+    box-shadow: 0 5px 16px rgba(91,52,43,.035);
 }
 div[data-testid="stDataFrame"] {
+    background: var(--paper);
     border: 1px solid var(--line);
-    border-radius: 14px;
+    border-radius: 15px;
     overflow: hidden;
 }
 .stButton button, .stDownloadButton button {
-    border-radius: 10px;
-    font-weight: 700;
+    border-radius: 11px;
+    font-weight: 800;
+    border-color: #D9B8AE;
 }
-.stButton button[kind="primary"] {
-    background: var(--green-800);
-    border-color: var(--green-800);
+.stButton button[kind="primary"], .stDownloadButton button[kind="primary"] {
+    background: var(--maroon);
+    border-color: var(--maroon);
+    color: white;
+}
+.stButton button[kind="primary"]:hover, .stDownloadButton button[kind="primary"]:hover {
+    background: var(--maroon-deep);
+    border-color: var(--maroon-deep);
 }
 div[data-testid="stAlert"] {
-    border-radius: 12px;
+    border-radius: 13px;
+}
+div[data-testid="stTextInput"] input {
+    border-radius: 10px;
+    background: var(--paper);
+}
+div[data-testid="stSelectbox"] > div > div {
+    border-radius: 10px;
 }
 footer {visibility: hidden;}
 #MainMenu {visibility: hidden;}
@@ -290,13 +370,13 @@ with st.sidebar:
         <div class="brand-icon">🌶️</div>
         <div>
             <div class="brand-name">SIMONICA-SU</div>
-            <div class="brand-sub">Sistem Monitoring Cabai Sumatera Utara</div>
+            <div class="brand-sub">Monitoring data cabai<br>Sumatera Utara</div>
         </div>
     </div>
     """, unsafe_allow_html=True)
 
     st.markdown("---")
-    st.markdown("**FILTER DATA**")
+    st.markdown('<div class="sidebar-kicker">Atur tampilan data</div>', unsafe_allow_html=True)
     st.caption("Pilih cakupan data yang ingin dianalisis.")
 
 # ------------------------- LOAD DATA ---------------------
@@ -345,7 +425,7 @@ with st.sidebar:
     )
 
     st.markdown("---")
-    st.markdown("**NAVIGASI**")
+    st.markdown('<div class="sidebar-kicker">Jelajahi SIMONICA</div>', unsafe_allow_html=True)
     menu = st.radio(
         "Pilih halaman",
         [
@@ -377,10 +457,12 @@ if filtered_df.empty:
 # --------------------------- HEADER ----------------------
 st.markdown("""
 <div class="hero">
-    <div class="hero-kicker">Agricultural Data Intelligence • Sumatera Utara</div>
-    <h1>🌶️ Sistem Monitoring Cabai Sumatera Utara</h1>
-    <p>Informasi terintegrasi produksi, harga produsen, dan harga konsumen cabai
-    merah keriting serta cabai rawit berdasarkan kabupaten/kota.</p>
+    <div class="hero-kicker">Informasi pertanian • Sumatera Utara</div>
+    <h1>SIMONICA-SU</h1>
+    <h3>Sistem Monitoring Cabai Sumatera Utara</h3>
+    <p>Platform informasi terintegrasi untuk memantau produksi, harga produsen,
+    dan harga konsumen cabai merah keriting serta cabai rawit menurut wilayah
+    kabupaten/kota di Sumatera Utara.</p>
 </div>
 """, unsafe_allow_html=True)
 
@@ -399,7 +481,7 @@ with right:
     )
 
 # ---------------------- CHART HELPERS --------------------
-CHART_COLORS = ["#26745a", "#c94b4b", "#e2a84b", "#6d8fbd", "#7d6aa8"]
+CHART_COLORS = ["#C94E45", "#64835E", "#D7A34B", "#A87978", "#8B9EAE"]
 
 def style_figure(fig, height=360):
     fig.update_layout(
@@ -407,7 +489,7 @@ def style_figure(fig, height=360):
         template="plotly_white",
         paper_bgcolor="rgba(0,0,0,0)",
         plot_bgcolor="rgba(0,0,0,0)",
-        font=dict(family="DM Sans, sans-serif", color="#34483e", size=12),
+        font=dict(family="Nunito Sans, sans-serif", color="#39312E", size=12),
         margin=dict(l=18, r=18, t=55, b=25),
         legend=dict(
             orientation="h",
@@ -416,10 +498,10 @@ def style_figure(fig, height=360):
             xanchor="right",
             x=1
         ),
-        title=dict(font=dict(size=15, color="#172b25"))
+        title=dict(font=dict(size=15, color="#282321", family="Nunito Sans, sans-serif"))
     )
-    fig.update_xaxes(showgrid=False, linecolor="#e4ebe6")
-    fig.update_yaxes(gridcolor="#edf1ee", zeroline=False)
+    fig.update_xaxes(showgrid=False, linecolor="#EADBD4")
+    fig.update_yaxes(gridcolor="#F0E5E0", zeroline=False)
     return fig
 
 def rupiah(value):
@@ -445,6 +527,84 @@ def make_map_data(data):
     )
     return map_df.dropna(subset=["lat", "lon"])
 
+def build_sumut_map(map_df, value_col="produksi_kw", height=390):
+    """Peta titik Sumut berbasis koordinat perkiraan pusat kabupaten/kota."""
+    if map_df.empty:
+        return None
+
+    values = pd.to_numeric(map_df[value_col], errors="coerce").fillna(0)
+    max_value = float(values.max()) if len(values) else 0
+    if max_value > 0:
+        marker_sizes = 10 + (values / max_value) * 20
+    else:
+        marker_sizes = [12] * len(map_df)
+
+    hover_text = []
+    for _, row in map_df.iterrows():
+        hover_text.append(
+            f"<b>{row['kabupaten']}</b><br>"
+            f"Produksi: {row['produksi_kw']:,.2f} kw<br>"
+            f"Harga produsen: {rupiah(row['harga_produsen'])}<br>"
+            f"Harga konsumen: {rupiah(row['harga_konsumen'])}<br>"
+            f"Jumlah catatan: {int(row['jumlah_data'])}"
+        )
+
+    fig = go.Figure(
+        go.Scattergeo(
+            lon=map_df["lon"],
+            lat=map_df["lat"],
+            text=hover_text,
+            hoverinfo="text",
+            mode="markers+text",
+            textposition="top center",
+            textfont=dict(size=8, color="#5C4140"),
+            marker=dict(
+                size=marker_sizes,
+                color=values,
+                colorscale=[
+                    [0, "#F0C9BE"],
+                    [0.5, "#D77B6F"],
+                    [1, "#8A3D40"]
+                ],
+                cmin=float(values.min()) if len(values) else 0,
+                cmax=max_value if max_value > 0 else 1,
+                colorbar=dict(title=(
+                    "Produksi (kw)" if value_col == "produksi_kw"
+                    else "Harga (Rp/kg)"
+                )),
+                line=dict(color="#FFFDFC", width=1.5),
+                opacity=.88,
+                sizemode="diameter"
+            )
+        )
+    )
+    fig.update_geos(
+        scope="asia",
+        projection_type="mercator",
+        projection_scale=5.8,
+        center=dict(lat=2.1, lon=98.8),
+        lataxis=dict(range=[-1.5, 5.5], showgrid=True, gridcolor="#EADBD4"),
+        lonaxis=dict(range=[96.3, 101.5], showgrid=True, gridcolor="#EADBD4"),
+        showland=True,
+        landcolor="#F4E7E0",
+        showocean=True,
+        oceancolor="#F4F7F5",
+        showlakes=True,
+        lakecolor="#DCE9E8",
+        showcountries=True,
+        countrycolor="#D6C3BC",
+        showcoastlines=True,
+        coastlinecolor="#C9AAA0",
+        bgcolor="rgba(0,0,0,0)"
+    )
+    fig.update_layout(
+        height=height,
+        margin=dict(l=5, r=5, t=10, b=5),
+        paper_bgcolor="rgba(0,0,0,0)",
+        font=dict(family="Nunito Sans, sans-serif", color="#39312E")
+    )
+    return fig
+
 
 # ---------------------- DASHBOARD UTAMA ------------------
 if menu == "Dashboard Utama":
@@ -463,14 +623,15 @@ if menu == "Dashboard Utama":
     k4.metric("Kabupaten/Kota", f"{district_count}")
 
     st.markdown("")
-    chart_col, map_col = st.columns([1.05, 1.2], gap="large")
+    chart_col, donut_col = st.columns([1.15, .85], gap="large")
+
+    production_by_commodity = (
+        filtered_df.groupby("komoditas", as_index=False)["produksi_kw"].sum()
+    )
 
     with chart_col:
         st.markdown('<div class="section-title">Produksi per komoditas</div>', unsafe_allow_html=True)
-        st.markdown('<div class="section-caption">Total produksi untuk setiap jenis cabai.</div>', unsafe_allow_html=True)
-        production_by_commodity = (
-            filtered_df.groupby("komoditas", as_index=False)["produksi_kw"].sum()
-        )
+        st.markdown('<div class="section-caption">Bandingkan total produksi dari setiap jenis cabai.</div>', unsafe_allow_html=True)
         fig = px.bar(
             production_by_commodity,
             x="komoditas",
@@ -481,45 +642,47 @@ if menu == "Dashboard Utama":
             labels={"komoditas": "Komoditas", "produksi_kw": "Produksi (kw)"}
         )
         fig.update_traces(marker_line_width=0, textposition="outside")
-        fig = style_figure(fig, 350)
-        st.plotly_chart(fig, use_container_width=True, config={"displayModeBar": False})
+        st.plotly_chart(style_figure(fig, 340), use_container_width=True, config={"displayModeBar": False})
 
-    with map_col:
-        st.markdown('<div class="section-title">Peta persebaran wilayah</div>', unsafe_allow_html=True)
-        st.markdown('<div class="section-caption">Ukuran titik menunjukkan total produksi cabai.</div>', unsafe_allow_html=True)
-        map_df = make_map_data(filtered_df)
-        if not map_df.empty:
-            fig_map = px.scatter_mapbox(
-                map_df,
-                lat="lat",
-                lon="lon",
-                size="produksi_kw",
-                color="produksi_kw",
-                hover_name="kabupaten",
-                hover_data={
-                    "produksi_kw": ":,.2f",
-                    "harga_produsen": ":,.0f",
-                    "harga_konsumen": ":,.0f",
-                    "lat": False,
-                    "lon": False
-                },
-                color_continuous_scale=["#dcefe4", "#26745a", "#102d25"],
-                size_max=24,
-                zoom=5.1,
-                center={"lat": 2.1, "lon": 98.8},
-                mapbox_style="open-street-map"
-            )
-            fig_map.update_layout(
-                height=350,
-                margin=dict(l=0, r=0, t=0, b=0),
-                paper_bgcolor="rgba(0,0,0,0)"
-            )
-            st.plotly_chart(fig_map, use_container_width=True, config={"displayModeBar": False})
-            missing = sorted(set(filtered_df["kabupaten"]) - set(map_df["kabupaten"]))
-            if missing:
-                st.caption("Lokasi belum dipetakan: " + ", ".join(missing))
-        else:
-            st.info("Belum ada wilayah terpilih yang memiliki titik peta.")
+    with donut_col:
+        st.markdown('<div class="section-title">Komposisi produksi</div>', unsafe_allow_html=True)
+        st.markdown('<div class="section-caption">Proporsi produksi tiap komoditas.</div>', unsafe_allow_html=True)
+        fig_donut = px.pie(
+            production_by_commodity,
+            names="komoditas",
+            values="produksi_kw",
+            hole=.62,
+            color="komoditas",
+            color_discrete_sequence=CHART_COLORS
+        )
+        fig_donut.update_traces(
+            textposition="outside",
+            textinfo="percent",
+            hole=0.62,
+            marker=dict(line=dict(color="#FFFCFA", width=4))
+        )
+        fig_donut.update_layout(
+            showlegend=True,
+            legend=dict(orientation="h", y=-.08, x=.5, xanchor="center"),
+            annotations=[dict(
+                text="Produksi<br><b>Total</b>",
+                x=.5, y=.5, showarrow=False,
+                font=dict(size=13, color="#743B3D", family="Nunito Sans")
+            )]
+        )
+        st.plotly_chart(style_figure(fig_donut, 340), use_container_width=True, config={"displayModeBar": False})
+
+    st.markdown('<div class="section-title">Peta persebaran wilayah</div>', unsafe_allow_html=True)
+    st.markdown('<div class="section-caption">Titik menunjukkan perkiraan pusat kabupaten/kota; ukuran titik mengikuti total produksi.</div>', unsafe_allow_html=True)
+    map_df = make_map_data(filtered_df)
+    if not map_df.empty:
+        fig_map = build_sumut_map(map_df, "produksi_kw", 430)
+        st.plotly_chart(fig_map, use_container_width=True, config={"displayModeBar": False})
+        missing = sorted(set(filtered_df["kabupaten"]) - set(map_df["kabupaten"]))
+        if missing:
+            st.caption("Lokasi belum dipetakan: " + ", ".join(missing))
+    else:
+        st.info("Belum ada wilayah terpilih yang memiliki titik peta.")
 
     st.markdown('<div class="section-title">Perkembangan produksi</div>', unsafe_allow_html=True)
     st.markdown('<div class="section-caption">Tren total produksi menurut tahun dan komoditas.</div>', unsafe_allow_html=True)
@@ -610,30 +773,10 @@ elif menu == "Peta Persebaran":
     value_col = indicator_map[indicator]
 
     if not map_df.empty:
-        fig_map = px.scatter_mapbox(
-            map_df,
-            lat="lat",
-            lon="lon",
-            size="produksi_kw",
-            color=value_col,
-            hover_name="kabupaten",
-            hover_data={
-                "produksi_kw": ":,.2f",
-                "harga_produsen": ":,.0f",
-                "harga_konsumen": ":,.0f",
-                "lat": False,
-                "lon": False
-            },
-            color_continuous_scale=["#e8f3ed", "#70ad8c", "#1d5142"],
-            size_max=30,
-            zoom=5.0,
-            center={"lat": 2.1, "lon": 98.8},
-            mapbox_style="open-street-map"
-        )
-        fig_map.update_layout(height=620, margin=dict(l=0, r=0, t=10, b=0))
-        st.plotly_chart(fig_map, use_container_width=True)
+        fig_map = build_sumut_map(map_df, value_col, 590)
+        st.plotly_chart(fig_map, use_container_width=True, config={"displayModeBar": False})
         st.caption(
-            "Catatan: titik menunjukkan perkiraan pusat ibu kota kabupaten/kota, "
+            "Catatan: titik menunjukkan perkiraan pusat kabupaten/kota, "
             "bukan batas administrasi atau lokasi lahan produksi."
         )
     else:
@@ -693,8 +836,8 @@ elif menu == "Data Cabai":
 st.markdown("---")
 st.markdown(
     "<div style='display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;"
-    "color:#718078;font-size:.76rem'>"
-    "<span><b style='color:#1d5142'>SIMONICA-SU</b> · Sistem Monitoring Cabai Sumatera Utara</span>"
+    "color:#77716E;font-size:.76rem'>"
+    "<span><b style='color:#743B3D'>SIMONICA-SU</b> · Sistem Monitoring Cabai Sumatera Utara</span>"
     "<span>Data ditampilkan berdasarkan database pusat Neon</span>"
     "</div>",
     unsafe_allow_html=True
