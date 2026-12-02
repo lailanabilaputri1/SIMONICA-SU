@@ -124,21 +124,20 @@ st.divider()
 # ==========================================
 
 @st.cache_data(ttl=300)
-
 def load_data():
 
-query = """
-    SELECT
-        kode_cabai,
-        tahun,
-        kabupaten,
-        komoditas,
-        produksi_kw,
-        harga_produsen_per_kg,
-        harga_konsumen_per_kg
-    FROM public.cabai_pusat
-    ORDER BY tahun, kabupaten
-"""
+    query = """
+        SELECT
+            kode_cabai,
+            tahun,
+            kabupaten,
+            komoditas,
+            produksi_kw,
+            harga_produsen_per_kg,
+            harga_konsumen_per_kg
+        FROM public.cabai_pusat
+        ORDER BY tahun, kabupaten
+    """
 
     return read_data(query)
 
@@ -154,7 +153,6 @@ except Exception:
 if df.empty:
 
     st.warning("Belum terdapat data pada database.")
-
     st.stop()
 
 
