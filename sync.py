@@ -13,133 +13,197 @@ st.set_page_config(
 
 st.markdown("""
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap');
-:root{
-    --bg: #FFF2ED;
-    --paper: #FFFDFC;
-    --line: #F0D6CC;
-    --text: #1F1B1B;
-    --muted: #6D6664;
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@500;600;700;800&display=swap');
+
+:root {
+    --canvas: #F5F2E9;
+    --surface: #FFFEFA;
+    --surface-soft: #F0EDE3;
+    --ink: #252522;
+    --muted: #77756D;
+    --red: #D74738;
+    --red-dark: #8E2931;
+    --maroon: #4C2028;
+    --green: #527A4B;
+    --line: #E7E1D5;
 }
+
 html, body, [class*="css"] {
-    font-family: 'Poppins', sans-serif;
-    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    color: var(--ink);
 }
 .stApp {
     background:
-        radial-gradient(circle at 90% 8%, rgba(255,255,255,0.55) 0%, rgba(255,255,255,0) 24%),
-        radial-gradient(circle at 15% 10%, rgba(217,79,69,0.08) 0%, rgba(217,79,69,0) 28%),
-        linear-gradient(180deg, #FFF4EE 0%, #FFEFE8 100%);
+        radial-gradient(ellipse at 92% 0%, rgba(215,71,56,.09), transparent 27%),
+        var(--canvas);
 }
-[data-testid="stHeader"] { background: rgba(255,242,237,0.92); }
-.block-container { padding-top: 1.4rem; padding-bottom: 2.4rem; max-width: 1500px; }
-section[data-testid="stSidebar"] {
-    background: linear-gradient(180deg, #8D2933 0%, #B23B41 55%, #C94D47 100%);
-    border-right: 1px solid rgba(255,255,255,0.18);
+[data-testid="stHeader"] { background: rgba(245,242,233,.94); }
+.block-container {
+    max-width: 1480px;
+    padding-top: 1.35rem;
+    padding-bottom: 2.5rem;
 }
-section[data-testid="stSidebar"] * { color: #FFF7F3 !important; }
-section[data-testid="stSidebar"] [data-testid="stMarkdownContainer"] p,
-section[data-testid="stSidebar"] [data-testid="stCaptionContainer"] { color: #FFE6DC !important; }
-section[data-testid="stSidebar"] hr { border-color: rgba(255,255,255,0.22); }
-section[data-testid="stSidebar"] [data-baseweb="select"] > div {
-    background: rgba(255,255,255,0.95) !important;
-    border: 1px solid #F3D1C5 !important;
-    border-radius: 12px !important;
-}
-section[data-testid="stSidebar"] [data-baseweb="select"] * { color: #39292A !important; }
-section[data-testid="stSidebar"] [data-testid="stMultiSelect"] [data-baseweb="tag"] {
-    background: #FDE7DD !important;
-    border: 1px solid #F1C5B8 !important;
-    border-radius: 9px !important;
-}
-section[data-testid="stSidebar"] [data-testid="stMultiSelect"] [data-baseweb="tag"] * { color: #7A3137 !important; }
-section[data-testid="stSidebar"] .stButton button {
-    background: rgba(255,255,255,0.12) !important;
-    border: 1px solid rgba(255,255,255,0.38) !important;
-    color: #FFF7F3 !important;
-    border-radius: 12px !important;
-    font-weight: 700 !important;
-}
-.brand-wrap { display:flex; align-items:center; gap:12px; margin:.3rem 0 1rem 0; }
-.brand-logo {
-    width:52px; height:52px; border-radius:16px;
-    background: linear-gradient(135deg, #FFF9F5 0%, #FFD8C9 100%);
-    display:flex; align-items:center; justify-content:center; font-size:28px;
-    box-shadow: 0 8px 18px rgba(89,14,21,.20);
-}
-.brand-main { font-size:1.18rem; font-weight:800; color:#FFFFFF; }
-.brand-sub { font-size:.72rem; line-height:1.35; color:#FFE7DE; }
-.side-label { margin-top:.35rem; color:#FFE1D4; font-size:.71rem; font-weight:800; text-transform:uppercase; letter-spacing:.11em; }
 
-.hero {
-    position: relative; overflow:hidden;
-    background: linear-gradient(135deg, rgba(255,255,255,0.98) 0%, rgba(255,247,242,0.98) 52%, rgba(254,235,227,0.98) 100%);
-    border: 1px solid #F2D6CB; border-radius:26px; padding:1.55rem 1.7rem 1.6rem 1.7rem;
-    box-shadow: 0 18px 35px rgba(176,59,65,0.10), 0 4px 12px rgba(176,59,65,0.05); margin-bottom:1.1rem;
+/* Sidebar: rich, grounded burgundy */
+section[data-testid="stSidebar"] {
+    background: linear-gradient(165deg, #482029 0%, #702832 58%, #9C3438 100%);
+    border-right: 1px solid rgba(255,255,255,.12);
 }
-.hero:before {
-    content:""; position:absolute; right:-35px; top:-25px; width:250px; height:250px; border-radius:50%;
-    background: radial-gradient(circle, rgba(217,79,69,0.22) 0%, rgba(217,79,69,0.08) 40%, rgba(217,79,69,0.00) 70%);
-    filter: blur(10px);
+section[data-testid="stSidebar"] * { color: #FFF9F2 !important; }
+section[data-testid="stSidebar"] [data-testid="stMarkdownContainer"] p,
+section[data-testid="stSidebar"] [data-testid="stCaptionContainer"] {
+    color: #EAD9D3 !important;
+}
+section[data-testid="stSidebar"] hr {
+    border-color: rgba(255,255,255,.20);
+    margin: 1.1rem 0;
+}
+section[data-testid="stSidebar"] [data-baseweb="select"] > div {
+    background: #FFFDF8 !important;
+    border: 1px solid #E9D8CE !important;
+    border-radius: 10px !important;
+}
+section[data-testid="stSidebar"] [data-baseweb="select"] * { color: #35282A !important; }
+section[data-testid="stSidebar"] [data-testid="stMultiSelect"] [data-baseweb="tag"] {
+    background: #F6D9CF !important;
+    border: 1px solid #E8BDB0 !important;
+    border-radius: 7px !important;
+}
+section[data-testid="stSidebar"] [data-testid="stMultiSelect"] [data-baseweb="tag"] * {
+    color: #702832 !important;
+}
+section[data-testid="stSidebar"] .stButton button {
+    background: rgba(255,255,255,.12) !important;
+    border: 1px solid rgba(255,255,255,.42) !important;
+    color: #FFF9F2 !important;
+    border-radius: 10px !important;
+    font-weight: 700 !important;
+    transition: .2s ease;
+}
+section[data-testid="stSidebar"] .stButton button:hover {
+    background: rgba(255,255,255,.22) !important;
+    border-color: rgba(255,255,255,.7) !important;
+}
+.brand-wrap { display:flex; align-items:center; gap:12px; margin:.35rem 0 1rem; }
+.brand-logo {
+    width:48px; height:48px; border-radius:14px;
+    background:#FFF9F2; color:#A83235;
+    display:flex; align-items:center; justify-content:center;
+    font-size:25px; box-shadow:0 8px 20px rgba(20,8,10,.20);
+}
+.brand-main {
+    font-family:'Manrope',sans-serif; font-size:1.08rem;
+    font-weight:800; letter-spacing:.01em; color:#FFF !important;
+}
+.brand-sub { font-size:.70rem; line-height:1.35; color:#EAD9D3 !important; }
+.side-label {
+    margin-top:.3rem; color:#F2C9BD !important;
+    font-size:.69rem; font-weight:800; text-transform:uppercase; letter-spacing:.13em;
+}
+section[data-testid="stSidebar"] [role="radiogroup"] label {
+    padding:.28rem .45rem; border-radius:8px;
+}
+section[data-testid="stSidebar"] [role="radiogroup"] label:hover {
+    background:rgba(255,255,255,.10);
+}
+
+/* Main hero: editorial dashboard header, not floating decorations */
+.hero {
+    position:relative; overflow:hidden;
+    background:linear-gradient(112deg, #482029 0%, #702832 66%, #A63839 100%);
+    border-radius:22px; padding:1.8rem 2rem;
+    box-shadow:0 14px 30px rgba(76,32,40,.16);
+    margin-bottom:1.35rem;
 }
 .hero:after {
-    content:""; position:absolute; right:60px; bottom:-45px; width:180px; height:180px; border-radius:50%;
-    background: radial-gradient(circle, rgba(90,154,86,0.18) 0%, rgba(90,154,86,0.06) 45%, rgba(90,154,86,0.00) 75%);
-    filter: blur(12px);
+    content:""; position:absolute; width:300px; height:300px;
+    right:-105px; top:-145px; border-radius:50%;
+    border:1px solid rgba(255,255,255,.16);
+    box-shadow:0 0 0 26px rgba(255,255,255,.035), 0 0 0 54px rgba(255,255,255,.025);
 }
-.hero-grid { display:grid; grid-template-columns:1.4fr .85fr; gap:16px; align-items:center; position:relative; z-index:2; }
-.hero-kicker { color:#A54545; font-size:.73rem; font-weight:800; letter-spacing:.12em; text-transform:uppercase; }
-.hero h1 { margin:.15rem 0 0 0; font-size:2.55rem; line-height:1.05; color:#8E2E36; font-weight:800; }
-.hero h3 { margin:.28rem 0 .6rem 0; font-size:1.04rem; color:#2A2323; font-weight:700; }
-.hero p { margin:0; color:#68615F; line-height:1.65; font-size:.92rem; max-width:850px; }
-.hero-badges { display:flex; flex-wrap:wrap; gap:10px; margin-top:.95rem; }
+.hero-grid {
+    display:grid; grid-template-columns:1.6fr .55fr;
+    gap:20px; align-items:center; position:relative; z-index:1;
+}
+.hero-kicker {
+    color:#F5B9A7; font-size:.68rem; font-weight:800;
+    letter-spacing:.16em; text-transform:uppercase;
+}
+.hero h1 {
+    margin:.3rem 0 .1rem; font-family:'Manrope',sans-serif;
+    font-size:2.65rem; line-height:1.08; color:#FFF9F2; font-weight:800;
+    letter-spacing:-.04em;
+}
+.hero h3 { margin:.45rem 0 .65rem; font-size:1rem; color:#FFE8DE; font-weight:700; }
+.hero p { margin:0; color:#F1DDD5; line-height:1.65; font-size:.88rem; max-width:780px; }
+.hero-badges { display:flex; flex-wrap:wrap; gap:8px; margin-top:1.05rem; }
 .hero-badge {
-    background: rgba(255,255,255,0.76); border:1px solid #F0D6CC; border-radius:999px; padding:.42rem .78rem;
-    font-size:.76rem; font-weight:600; color:#6C5652; box-shadow:0 5px 12px rgba(176,59,65,0.05);
+    background:rgba(255,255,255,.10); border:1px solid rgba(255,255,255,.22);
+    border-radius:8px; padding:.38rem .65rem; font-size:.72rem;
+    font-weight:600; color:#FFF7F0;
 }
-.hero-art { position:relative; min-height:165px; }
-.blob { position:absolute; border-radius:50%; filter:blur(18px); }
-.blob.one { width:150px; height:150px; right:28px; top:6px; background:rgba(217,79,69,.22); }
-.blob.two { width:120px; height:120px; right:90px; top:60px; background:rgba(240,181,77,.22); }
-.blob.three { width:115px; height:115px; right:10px; top:80px; background:rgba(90,154,86,.20); }
-.chili-float { position:absolute; font-size:3.4rem; opacity:.88; text-shadow:0 12px 18px rgba(142,46,54,.18); }
-.chili-1 { right:120px; top:8px; transform:rotate(-18deg); }
-.chili-2 { right:28px; top:42px; transform:rotate(14deg); font-size:3.1rem; }
-.chili-3 { right:138px; top:98px; transform:rotate(20deg); font-size:2.5rem; }
-
-.section-title { color:#271F1F; font-size:1.14rem; font-weight:800; margin:.28rem 0 .12rem 0; }
-.section-caption { color:var(--muted); font-size:.82rem; margin-bottom:.82rem; }
-
-div[data-testid="stMetric"] {
-    background: linear-gradient(180deg, #FFFDFC 0%, #FFF8F4 100%);
-    border: 1px solid #F2DBD1; border-radius:18px; padding:16px 16px;
-    box-shadow:0 12px 22px rgba(176,59,65,0.06), 0 4px 8px rgba(176,59,65,0.03);
+.hero-art {
+    min-height:145px; display:flex; align-items:center; justify-content:center;
     position:relative;
 }
-div[data-testid="stMetric"]:before {
-    content:""; position:absolute; top:0; left:0; width:100%; height:6px; border-radius:18px 18px 0 0;
-    background: linear-gradient(90deg, #D94F45 0%, #F0B54D 48%, #6BAE63 100%);
+.hero-art:before {
+    content:""; width:138px; height:138px; border-radius:50%;
+    background:radial-gradient(circle, rgba(255,214,166,.22), rgba(255,214,166,0) 68%);
+    position:absolute;
 }
-div[data-testid="stMetricLabel"] { color:#706866; font-weight:700; }
-div[data-testid="stMetricValue"] { color:#8A2C35; font-weight:800; }
+.chili-float {
+    position:relative; z-index:1; font-size:5.1rem;
+    filter:drop-shadow(0 12px 10px rgba(24,8,10,.28));
+    transform:rotate(-25deg);
+}
+.chili-2, .chili-3, .blob { display:none; }
+
+.section-title {
+    color:#292622; font-family:'Manrope',sans-serif;
+    font-size:1.08rem; font-weight:800; margin:.35rem 0 .12rem;
+}
+.section-caption { color:var(--muted); font-size:.80rem; margin-bottom:.78rem; }
+div[data-testid="stMetric"] {
+    background:var(--surface); border:1px solid var(--line);
+    border-radius:15px; padding:15px 16px 13px;
+    box-shadow:0 7px 18px rgba(55,42,28,.055);
+    min-height:112px;
+}
+div[data-testid="stMetric"]:before {
+    content:""; display:block; width:30px; height:4px;
+    border-radius:10px; background:var(--red); margin-bottom:10px;
+}
+div[data-testid="stMetricLabel"] { color:#77736B; font-weight:700; font-size:.78rem; }
+div[data-testid="stMetricValue"] {
+    color:#782B32; font-family:'Manrope',sans-serif;
+    font-weight:800; font-size:1.55rem;
+}
+div[data-testid="stMetricDelta"] { font-size:.72rem; }
 
 div[data-testid="stPlotlyChart"] {
-    background: linear-gradient(180deg, #FFFDFC 0%, #FFF7F2 100%);
-    border: 1px solid #F0D8CF; border-radius:18px; padding:8px 8px 4px 8px;
-    box-shadow:0 12px 24px rgba(176,59,65,0.055), 0 4px 8px rgba(176,59,65,0.03);
+    background:var(--surface); border:1px solid var(--line);
+    border-radius:15px; padding:8px 8px 3px;
+    box-shadow:0 7px 18px rgba(55,42,28,.045);
 }
 div[data-testid="stDataFrame"] {
-    background:#FFFDFC; border:1px solid #F0D8CF; border-radius:16px; overflow:hidden;
-    box-shadow:0 10px 20px rgba(176,59,65,0.05);
+    background:var(--surface); border:1px solid var(--line);
+    border-radius:13px; overflow:hidden;
 }
-.stButton button, .stDownloadButton button { border-radius:12px; font-weight:700; }
+.stButton button, .stDownloadButton button {
+    border-radius:10px; font-weight:700; min-height:2.5rem;
+}
 .stButton button[kind="primary"], .stDownloadButton button[kind="primary"] {
-    background: linear-gradient(90deg, #9D3138 0%, #C64C45 100%);
+    background:linear-gradient(100deg,#A92F36,#D74738);
     border:none; color:white;
 }
-div[data-testid="stAlert"] { border-radius:14px; }
-footer {visibility:hidden;}
-#MainMenu {visibility:hidden;}
+div[data-testid="stAlert"] { border-radius:12px; }
+footer, #MainMenu { visibility:hidden; }
+
+@media (max-width: 850px) {
+    .hero-grid { grid-template-columns:1fr; }
+    .hero-art { display:none; }
+    .hero h1 { font-size:2.1rem; }
+}
 </style>
 """, unsafe_allow_html=True)
 
@@ -285,12 +349,7 @@ st.markdown("""
             </div>
         </div>
         <div class="hero-art">
-            <div class="blob one"></div>
-            <div class="blob two"></div>
-            <div class="blob three"></div>
             <div class="chili-float chili-1">🌶️</div>
-            <div class="chili-float chili-2">🌶️</div>
-            <div class="chili-float chili-3">🌶️</div>
         </div>
     </div>
 </div>
@@ -301,9 +360,9 @@ with l1:
     st.markdown(f"**{menu}**")
     st.caption(f"Menampilkan {len(filtered_df):,} baris data • {len(selected_years)} tahun • {len(selected_districts)} wilayah terpilih")
 with l2:
-    st.markdown("<div style='text-align:right;color:#6D6664;font-size:.76rem;padding-top:.2rem'>Cache tampilan<br><b>5 menit</b></div>", unsafe_allow_html=True)
+    st.markdown("<div style='text-align:right;color:#77756D;font-size:.76rem;padding-top:.2rem'>Cache tampilan<br><b>5 menit</b></div>", unsafe_allow_html=True)
 
-CHART_COLORS = ["#D94F45", "#6BAE63", "#F0B54D", "#C67E4B", "#A35F64"]
+CHART_COLORS = ["#D74738", "#5F8A52", "#E3A33B", "#6C8794", "#9A5960"]
 
 def style_figure(fig, height=360):
     fig.update_layout(
@@ -311,13 +370,14 @@ def style_figure(fig, height=360):
         template="plotly_white",
         paper_bgcolor="rgba(0,0,0,0)",
         plot_bgcolor="rgba(255,255,255,0)",
-        font=dict(family="Poppins, sans-serif", color="#2C2625", size=12),
-        margin=dict(l=18, r=18, t=52, b=28),
-        legend=dict(orientation="h", yanchor="bottom", y=1.02, xanchor="right", x=1),
-        title=dict(font=dict(size=15, color="#2A2323"))
+        font=dict(family="DM Sans, sans-serif", color="#34312C", size=12),
+        margin=dict(l=18, r=18, t=48, b=30),
+        legend=dict(orientation="h", yanchor="bottom", y=1.02, xanchor="right", x=1,
+                    font=dict(size=10)),
+        title=dict(font=dict(size=15, color="#292622", family="Manrope, sans-serif"))
     )
-    fig.update_xaxes(showgrid=False, linecolor="#EED7CF")
-    fig.update_yaxes(gridcolor="#F5E2DB", zeroline=False)
+    fig.update_xaxes(showgrid=False, linecolor="#DED7CA", tickfont=dict(color="#68645C"))
+    fig.update_yaxes(gridcolor="#ECE7DD", zeroline=False, tickfont=dict(color="#68645C"))
     return fig
 
 def rupiah(v):
@@ -371,17 +431,14 @@ def build_sumut_map(map_df, value_col="produksi_kw", height=420):
         )
     ))
     fig.update_geos(
-        scope="asia",
+        scope="world",
         projection_type="mercator",
-        projection_scale=5.8,
-        center=dict(lat=2.1, lon=98.8),
-        lataxis=dict(range=[-1.5, 5.5], showgrid=True, gridcolor="#EAD6CE"),
-        lonaxis=dict(range=[96.3, 101.5], showgrid=True, gridcolor="#EAD6CE"),
-        showland=True, landcolor="#FDE8DF",
-        showocean=True, oceancolor="#FBF5F2",
-        showlakes=True, lakecolor="#E9F0EF",
-        showcountries=True, countrycolor="#DFBEB3",
-        showcoastlines=True, coastlinecolor="#CFA79C",
+        fitbounds="locations",
+        showland=True, landcolor="#F1EDE3",
+        showocean=True, oceancolor="#E8EFF0",
+        showlakes=True, lakecolor="#DCE8E5",
+        showcountries=True, countrycolor="#C9C2B5",
+        showcoastlines=True, coastlinecolor="#B8AA9E",
         bgcolor="rgba(0,0,0,0)"
     )
     fig.update_layout(height=height, margin=dict(l=6, r=6, t=8, b=6), paper_bgcolor="rgba(0,0,0,0)")
@@ -396,10 +453,19 @@ if menu == "Dashboard Utama":
     st.markdown('<div class="section-title">🌟 Ringkasan utama</div>', unsafe_allow_html=True)
     st.markdown('<div class="section-caption">Ikhtisar data berdasarkan filter yang sedang dipilih.</div>', unsafe_allow_html=True)
     a,b,c,d = st.columns(4)
-    a.metric("🌾 Total Produksi", f"{total_production:,.2f} kw" if pd.notna(total_production) else "-")
-    b.metric("💰 Harga Produsen", rupiah(avg_producer))
-    c.metric("🛒 Harga Konsumen", rupiah(avg_consumer))
-    d.metric("📍 Kabupaten/Kota", f"{district_count}")
+    def compact_number(value):
+        if pd.isna(value):
+            return "-"
+        if abs(value) >= 1_000_000:
+            return f"{value / 1_000_000:.2f} jt"
+        if abs(value) >= 1_000:
+            return f"{value / 1_000:.1f} rb"
+        return f"{value:,.0f}".replace(",", ".")
+
+    a.metric("Total Produksi", f"{compact_number(total_production)} kw")
+    b.metric("Rata-rata Harga Produsen", rupiah(avg_producer))
+    c.metric("Rata-rata Harga Konsumen", rupiah(avg_consumer))
+    d.metric("Kabupaten/Kota Terpilih", f"{district_count}")
 
     c1, c2 = st.columns([1.15, .85], gap="large")
     production_by_commodity = filtered_df.groupby("komoditas", as_index=False)["produksi_kw"].sum()
@@ -409,7 +475,8 @@ if menu == "Dashboard Utama":
         fig = px.bar(production_by_commodity, x="komoditas", y="produksi_kw", color="komoditas", text_auto=".2s",
                      color_discrete_sequence=CHART_COLORS,
                      labels={"komoditas":"Komoditas", "produksi_kw":"Produksi (kw)"})
-        fig.update_traces(marker_line_color="#A53D41", marker_line_width=1.4, textposition="outside")
+        fig.update_traces(marker_line_color="#FFFDF8", marker_line_width=1.2,
+                          textposition="outside", textfont=dict(color="#34312C", size=12))
         st.plotly_chart(style_figure(fig, 360), use_container_width=True, config={"displayModeBar": False})
     with c2:
         st.markdown('<div class="section-title">🍩 Komposisi produksi</div>', unsafe_allow_html=True)
@@ -432,8 +499,9 @@ if menu == "Dashboard Utama":
     st.markdown('<div class="section-title">📈 Perkembangan produksi</div>', unsafe_allow_html=True)
     st.markdown('<div class="section-caption">Tren total produksi menurut tahun dan komoditas.</div>', unsafe_allow_html=True)
     trend = filtered_df.groupby(["tahun", "komoditas"], as_index=False)["produksi_kw"].sum()
-    fig_t = px.line(trend, x="tahun", y="produksi_kw", color="komoditas", markers=True, color_discrete_sequence=CHART_COLORS,
-                    labels={"tahun":"Tahun", "produksi_kw":"Produksi (kw)", "komoditas":"Komoditas"})
+    trend["tahun_label"] = trend["tahun"].astype("Int64").astype(str)
+    fig_t = px.line(trend, x="tahun_label", y="produksi_kw", color="komoditas", markers=True, color_discrete_sequence=CHART_COLORS,
+                    labels={"tahun_label":"Tahun", "produksi_kw":"Produksi (kw)", "komoditas":"Komoditas"})
     fig_t.update_traces(line_width=3.6, marker_size=9)
     st.plotly_chart(style_figure(fig_t, 350), use_container_width=True, config={"displayModeBar": False})
 
@@ -441,7 +509,8 @@ elif menu == "Statistik Produksi":
     st.markdown('<div class="section-title">🌶️ Analisis produksi cabai</div>', unsafe_allow_html=True)
     st.markdown('<div class="section-caption">Bandingkan produksi berdasarkan waktu, komoditas, dan wilayah.</div>', unsafe_allow_html=True)
     prod_trend = filtered_df.groupby(["tahun", "komoditas"], as_index=False)["produksi_kw"].sum()
-    fig1 = px.line(prod_trend, x="tahun", y="produksi_kw", color="komoditas", markers=True,
+    prod_trend["tahun_label"] = prod_trend["tahun"].astype("Int64").astype(str)
+    fig1 = px.line(prod_trend, x="tahun_label", y="produksi_kw", color="komoditas", markers=True,
                    color_discrete_sequence=CHART_COLORS, title="Perkembangan produksi cabai",
                    labels={"produksi_kw":"Produksi (kw)", "tahun":"Tahun", "komoditas":"Komoditas"})
     fig1.update_traces(line_width=3.6, marker_size=9)
@@ -450,7 +519,7 @@ elif menu == "Statistik Produksi":
     fig2 = px.bar(prod_district, x="kabupaten", y="produksi_kw", color="komoditas", barmode="group",
                   color_discrete_sequence=CHART_COLORS, title="Produksi berdasarkan kabupaten/kota",
                   labels={"kabupaten":"Kabupaten/Kota", "produksi_kw":"Produksi (kw)", "komoditas":"Komoditas"})
-    fig2.update_traces(marker_line_color="#A53D41", marker_line_width=1.2)
+    fig2.update_traces(marker_line_color="#FFFDF8", marker_line_width=1.1)
     fig2.update_layout(xaxis_tickangle=-35)
     st.plotly_chart(style_figure(fig2, 460), use_container_width=True)
 
@@ -477,7 +546,7 @@ elif menu == "Statistik Harga":
     fig2 = px.bar(district_price, x="kabupaten", y=price_col, color="komoditas", barmode="group",
                   color_discrete_sequence=CHART_COLORS, title=f"Perbandingan {price_type.lower()} per kabupaten/kota",
                   labels={"kabupaten":"Kabupaten/Kota", price_col:"Harga (Rp/kg)", "komoditas":"Komoditas"})
-    fig2.update_traces(marker_line_color="#A53D41", marker_line_width=1.2)
+    fig2.update_traces(marker_line_color="#FFFDF8", marker_line_width=1.1)
     fig2.update_layout(xaxis_tickangle=-35)
     st.plotly_chart(style_figure(fig2, 450), use_container_width=True)
 
@@ -521,8 +590,8 @@ elif menu == "Data Cabai":
 
 st.markdown("---")
 st.markdown(
-    "<div style='display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;color:#6D6664;font-size:.76rem'>"
-    "<span><b style='color:#9A3138'>SIMONICA-SU</b> · Sistem Monitoring Cabai Sumatera Utara</span>"
+    "<div style='display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;color:#77756D;font-size:.76rem'>"
+    "<span><b style='color:#8E2931'>SIMONICA-SU</b> · Sistem Monitoring Cabai Sumatera Utara</span>"
     "<span>Dashboard visual • Database pusat Neon • Sinkronisasi otomatis aktif</span>"
     "</div>",
     unsafe_allow_html=True
